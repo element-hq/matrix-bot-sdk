@@ -17,7 +17,7 @@ jobs:
           registry-url: https://registry.npmjs.org/
       - name: Upgrade npm for Trusted Publishing
         run: npm i -g npm@latest
-      - run: yarn install --frozen-lockfile
-      - run: yarn build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
       - name: Publish to npmjs.com
         run: npm publish --access public --provenance --tag latest

@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version-file: .node-version
-      - run: yarn install
-      - run: yarn lint
+      - run: pnpm install
+      - run: pnpm lint
 
   # Node-specific
   # ================================================
@@ -31,9 +31,9 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node }}
-      - run: yarn install --frozen-lockfile
-      - run: yarn build
-      - run: yarn build:examples
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm build:examples
 
   build-docs:
     strategy:
@@ -46,8 +46,8 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node }}
-      - run: yarn install
-      - run: yarn docs
+      - run: pnpm install
+      - run: pnpm build:docs
 
   tests:
     strategy:
@@ -60,9 +60,9 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node }}
-      - run: yarn install
+      - run: pnpm install
       - uses: nick-invision/retry@v2
         with:
           max_attempts: 3
           timeout_minutes: 15
-          command: yarn test
+          command: pnpm test

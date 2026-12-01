@@ -10,8 +10,8 @@ jobs:
     - uses: actions/setup-node@v3
       with:
         node-version-file: .node-version
-    - run: yarn install
-    - run: yarn docs
+    - run: pnpm install
+    - run: pnpm build:docs
     - name: Build and deploy docs
       uses: JamesIves/github-pages-deploy-action@v4
       with:
