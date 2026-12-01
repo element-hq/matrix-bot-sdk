@@ -2,15 +2,20 @@ name: Docs
 on:
   push:
     tags: ["*-element.*"]
+
+permissions: {}
+
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
     - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
     - run: pnpm build:docs
     - name: Build and deploy docs
-      uses: JamesIves/github-pages-deploy-action@v4
+      uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445  # v4.9.0
       with:
         branch: gh-pages
         folder: .jsdoc/@vector-im/matrix-bot-sdk/${{ github.ref_name }}
