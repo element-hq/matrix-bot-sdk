@@ -17,11 +17,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
-        with:
-          node-version-file: .node-version
-      - run: yarn install
-      - run: yarn lint
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
+      - run: pnpm lint
 
   zizmor:
       runs-on: ubuntu-slim
@@ -48,12 +45,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
         with:
-          node-version: ${{ matrix.node }}
-      - run: yarn install --frozen-lockfile
-      - run: yarn build
-      - run: yarn build:examples
+          runtime: node@${{ matrix.node }}
+      - run: pnpm build
+      - run: pnpm build:examples
 
   build-docs:
     strategy:
@@ -65,11 +61,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
         with:
-          node-version: ${{ matrix.node }}
-      - run: yarn install
-      - run: yarn docs
+          runtime: node@${{ matrix.node }}
+      - run: pnpm build:docs
 
   tests:
     strategy:
@@ -81,12 +76,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
         with:
-          node-version: ${{ matrix.node }}
-      - run: yarn install
+          runtime: node@${{ matrix.node }}
       - uses: nick-invision/retry@ad984534de44a9489a53aefd81eb77f87c70dc60  # v4.0.0
         with:
           max_attempts: 3
           timeout_minutes: 15
-          command: yarn test
+          command: pnpm test

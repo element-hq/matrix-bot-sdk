@@ -1,0 +1,7 @@
+allowBuilds:
+  '@matrix-org/matrix-sdk-crypto-nodejs': true
+  core-js: true
+  cpu-features: true
+  protobufjs: true
+  ssh2: true
+  unrs-resolver: true
