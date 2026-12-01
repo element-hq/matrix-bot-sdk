@@ -1965,9 +1965,6 @@ export class MatrixClient extends EventEmitter {
                 },
                 redact: 100,
                 state_default: 100,
-                users: {
-                    [await this.getUserId()]: 100,
-                },
                 users_default: 0,
             },
         };

@@ -6670,7 +6670,8 @@ describe('MatrixClient', () => {
         it('should create a typed private room', async () => {
             const { client, http } = createTestClient();
 
-            client.getUserId = () => Promise.resolve("@alice:example.org");
+            const userId = "@alice:example.org";
+            client.getUserId = () => Promise.resolve(userId);
 
             const roomId = "!test:example.org";
             const name = "Test Space";
@@ -6710,7 +6711,9 @@ describe('MatrixClient', () => {
                 method: "POST",
                 path: "/_matrix/client/v3/createRoom",
             }).reply(200, (opts) => {
-                expect(JSON.parse(opts.body as string)).toMatchObject(expectedRequest);
+                const body = JSON.parse(opts.body as string);
+                expect(body).toMatchObject(expectedRequest);
+                expect(body).not.toMatchObject({ power_level_content_override: { users: { [userId]: expect.anything() }}});
                 return { room_id: roomId };
             });
 
@@ -6730,7 +6733,8 @@ describe('MatrixClient', () => {
         it('should create a typed public room', async () => {
             const { client, http } = createTestClient();
 
-            client.getUserId = () => Promise.resolve("@alice:example.org");
+            const userId = "@alice:example.org";
+            client.getUserId = () => Promise.resolve(userId);
 
             const roomId = "!test:example.org";
             const name = "Test Space";
@@ -6760,7 +6764,9 @@ describe('MatrixClient', () => {
                 method: "POST",
                 path: "/_matrix/client/v3/createRoom",
             }).reply(200, (opts) => {
-                expect(JSON.parse(opts.body as string)).toMatchObject(expectedRequest);
+                const body = JSON.parse(opts.body as string);
+                expect(body).toMatchObject(expectedRequest);
+                expect(body).not.toMatchObject({ power_level_content_override: { users: { [userId]: expect.anything() }}});
                 return { room_id: roomId };
             });
 
