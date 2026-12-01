@@ -12,10 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version-file: .node-version
-      - run: pnpm install
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
       - run: pnpm lint
 
   # Node-specific
@@ -28,10 +25,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
         with:
-          node-version: ${{ matrix.node }}
-      - run: pnpm install --frozen-lockfile
+          runtime: node@${{ matrix.node }}
       - run: pnpm build
       - run: pnpm build:examples
 
@@ -43,10 +39,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
         with:
-          node-version: ${{ matrix.node }}
-      - run: pnpm install
+          runtime: node@${{ matrix.node }}
       - run: pnpm build:docs
 
   tests:
@@ -57,10 +52,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1  # v3.2.0
         with:
-          node-version: ${{ matrix.node }}
-      - run: pnpm install
+          runtime: node@${{ matrix.node }}
       - uses: nick-invision/retry@v2
         with:
           max_attempts: 3
