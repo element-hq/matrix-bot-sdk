@@ -6,8 +6,6 @@ TypeScript/JavaScript SDK for Matrix bots. For help and support, please [search 
 
 * [Bot documentation](https://element-hq.github.io/matrix-bot-sdk/tutorial-bot.html)
 * [Appservice/bridge documentation](https://element-hq.github.io/matrix-bot-sdk/tutorial-appservice_.html)
-* [matrix.org's guide on the basic functions of the bot](https://matrix.org/docs/guides/usage-of-matrix-bot-sdk)
-* [GitHub bot template repository](https://github.com/turt2live/matrix-bot-sdk-bot-template)
 
 ## Installing
 
