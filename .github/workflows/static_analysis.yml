@@ -12,7 +12,7 @@ jobs:
   # ================================================
   eslint:
     name: 'ESLint'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -43,7 +43,7 @@ jobs:
       matrix:
         node: [ 24, 26 ]
     name: 'Build Node ${{ matrix.node }}'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -60,7 +60,7 @@ jobs:
       matrix:
         node: [ 24, 26 ]
     name: 'Build Docs Node ${{ matrix.node }}'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -76,7 +76,7 @@ jobs:
       matrix:
         node: [ 24, 26 ]
     name: 'Tests Node ${{ matrix.node }}'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
