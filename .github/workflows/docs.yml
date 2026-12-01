@@ -1,7 +1,7 @@
 name: Docs
 on:
   push:
-    tags: ["*-element.*"]
+    tags: ["*"]
 jobs:
   build-and-deploy:
     runs-on: ubuntu-24.04
