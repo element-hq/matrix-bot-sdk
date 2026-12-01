@@ -2,18 +2,24 @@ name: Docs
 on:
   push:
     tags: ["*-element.*"]
+
+permissions: {}
+
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-node@v3
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
       with:
         node-version-file: .node-version
+        package-manager-cache: false  # never use caching for deployed artifacts
     - run: yarn install
     - run: yarn docs
     - name: Build and deploy docs
-      uses: JamesIves/github-pages-deploy-action@v4
+      uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445  # v4.9.0
       with:
         branch: gh-pages
         folder: .jsdoc/@vector-im/matrix-bot-sdk/${{ github.ref_name }}
