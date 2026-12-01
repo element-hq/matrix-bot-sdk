@@ -4,6 +4,9 @@ on:
     branches:
       - main
   pull_request:
+
+permissions: {}
+
 jobs:
   # Global
   # ================================================
@@ -11,12 +14,27 @@ jobs:
     name: 'ESLint'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
           node-version-file: .node-version
       - run: yarn install
       - run: yarn lint
+
+  zizmor:
+      runs-on: ubuntu-slim
+      permissions:
+          security-events: write
+      steps:
+          - name: 'Checkout repository'
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+            with:
+                persist-credentials: false
+
+          - name: 'Run zizmor 🌈'
+            uses: zizmorcore/zizmor-action@cc914d7f3750a2d13d75c7f184a1060aa0e9d482 # v0.6.4
 
   # Node-specific
   # ================================================
@@ -27,8 +45,10 @@ jobs:
     name: 'Build Node ${{ matrix.node }}'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
           node-version: ${{ matrix.node }}
       - run: yarn install --frozen-lockfile
@@ -42,8 +62,10 @@ jobs:
     name: 'Build Docs Node ${{ matrix.node }}'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
           node-version: ${{ matrix.node }}
       - run: yarn install
@@ -56,12 +78,14 @@ jobs:
     name: 'Tests Node ${{ matrix.node }}'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
         with:
           node-version: ${{ matrix.node }}
       - run: yarn install
-      - uses: nick-invision/retry@v2
+      - uses: nick-invision/retry@ad984534de44a9489a53aefd81eb77f87c70dc60  # v4.0.0
         with:
           max_attempts: 3
           timeout_minutes: 15
