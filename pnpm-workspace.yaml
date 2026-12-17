@@ -5,3 +5,5 @@ allowBuilds:
   protobufjs: true
   ssh2: true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@matrix-org/matrix-sdk-crypto-nodejs@0.8.0'

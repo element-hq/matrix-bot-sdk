@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@matrix-org/matrix-sdk-crypto-nodejs':
-        specifier: ^0.7.0
-        version: 0.7.0(supports-color@8.1.1)
+        specifier: ^0.8.0
+        version: 0.8.0(supports-color@8.1.1)
       another-json:
         specifier: ^0.2.0
         version: 0.2.0
@@ -727,8 +727,8 @@ packages:
     resolution: {integrity: sha512-TuB0x50EoAvEX/UEWITd8Mkn3WhiTjSvbTMCLj0BhsQEl5iUzjXdA0bETEVpTk+5TGTLR6QktI9H4hLviVeaAQ==}
     engines: {node: '>=v12.0.0'}
 
-  '@matrix-org/matrix-sdk-crypto-nodejs@0.7.0':
-    resolution: {integrity: sha512-ANbALKMOsK1ppcX6m6XtBTF7O61BIz9vfKdCTnYX/caqSp7NnNmsR8tyS9BmAbvdtrCuNeCIHiWRUQ+R10Zuzg==}
+  '@matrix-org/matrix-sdk-crypto-nodejs@0.8.0':
+    resolution: {integrity: sha512-EGYJfxr+UY4GtSeUr/+vxtotveycr/CjE0K9kYEb7lHifTUB2mQ+XG9eKoRHvotn2mPFy+mrHJ19CPwAA0//BA==}
     engines: {node: '>= 24'}
 
   '@napi-rs/wasm-runtime@1.2.2':
@@ -4478,7 +4478,7 @@ snapshots:
     dependencies:
       lodash: 4.18.1
 
-  '@matrix-org/matrix-sdk-crypto-nodejs@0.7.0(supports-color@8.1.1)':
+  '@matrix-org/matrix-sdk-crypto-nodejs@0.8.0(supports-color@8.1.1)':
     dependencies:
       https-proxy-agent: 7.0.6(supports-color@8.1.1)
       node-downloader-helper: 2.1.11
