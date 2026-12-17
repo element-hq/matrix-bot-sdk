@@ -6,4 +6,4 @@ allowBuilds:
   ssh2: true
   unrs-resolver: true
 minimumReleaseAgeExclude:
-  - '@matrix-org/matrix-sdk-crypto-nodejs@0.8.0'
+  - '@matrix-org/matrix-sdk-crypto-nodejs'
